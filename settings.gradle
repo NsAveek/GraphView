@@ -1,3 +1,0 @@
-include ':aesthetic-graphview'
-include ':app'
-rootProject.name = "GraphView App"

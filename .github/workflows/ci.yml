@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [master, kmp-1.0]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  android-desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test the library
+        run: ./gradlew :graphview:jvmTest :graphview:testAndroidHostTest --stacktrace
+      - name: Build the samples
+        run: ./gradlew :sample:android:assembleDebug :sample:desktop:assemble --stacktrace
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test the library
+        run: ./gradlew :graphview:iosSimulatorArm64Test --stacktrace
+      - name: Build the sample
+        working-directory: sample/ios
+        run: xcodebuild -scheme iosApp -configuration Debug -sdk iphonesimulator -arch arm64 CODE_SIGNING_ALLOWED=NO

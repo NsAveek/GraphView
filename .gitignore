@@ -52,3 +52,14 @@ proguard/
 
 # Windows clutter
 Thumbs.db
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Kotlin
+.kotlin/
+
+# Signing keys must never be committed
+*.gpg
+*.asc
