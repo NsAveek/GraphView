@@ -22,7 +22,7 @@ commonMain.dependencies {
 }
 ```
 
-Available from Maven Central. Needs Android 7.0 (API 24) or later, and on iOS a Kotlin version of 2.4.21 or later.
+Available from Maven Central. Needs Android 7.0 (API 24) or later, an app compiled against Android 37.1 or later (as Compose 1.13 requires), and on iOS a Kotlin version of 2.4.21 or later.
 
 ## Use
 

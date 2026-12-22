@@ -4,6 +4,7 @@ on:
   push:
     branches: [master, kmp-1.0]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,12 +13,12 @@ jobs:
   android-desktop:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Test the library
         run: ./gradlew :graphview:jvmTest :graphview:testAndroidHostTest --stacktrace
       - name: Build the samples
@@ -26,12 +27,12 @@ jobs:
   ios:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Test the library
         run: ./gradlew :graphview:iosSimulatorArm64Test --stacktrace
       - name: Build the sample

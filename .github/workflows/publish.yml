@@ -13,7 +13,7 @@ jobs:
   publish:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check that the tag matches the version
         env:
           TAG: ${{ github.event.release.tag_name }}
@@ -23,7 +23,7 @@ jobs:
             echo "Release tag '$TAG' does not match version '$VERSION' in gradle.properties"
             exit 1
           fi
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 21

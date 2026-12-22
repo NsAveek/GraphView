@@ -13,7 +13,11 @@ kotlin {
 
     androidLibrary {
         namespace = "io.github.nsaveek.graphview"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdk.minor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         withHostTestBuilder {}.configure {}
         compilerOptions {
