@@ -10,9 +10,7 @@
 - [x] README, migration table, changelog
 
 ## Before release
-- [ ] CI green on `kmp-1.0`. The full Gradle build has not been run yet: it was written where Maven Central
-      and Google's repository were blocked. The maths tests were run with Kotlin 2.4.21, and the drawing code
-      was type-checked and rendered against stand-ins for Compose.
+- [x] CI green on `kmp-1.0`: library tests on desktop, Android and iOS, and all three samples build
 - [ ] Run each sample. On iOS and Android, check that a vertical scroll starting on a graph still scrolls
 - [ ] Try TalkBack and VoiceOver
 - [ ] Replace `docs/images/preview.png` with a recording from the samples
